@@ -1,0 +1,66 @@
+Name     : CHANAKYA P
+Course   : EMBEDDED C
+Batch    : 26-D
+
+                     PROJECT – 2
+                   STEGANOGRAPHY
+------------------------------------------------------------
+
+INTRODUCTION:
+Steganography is the process of hiding secret information inside
+a cover medium in such a way that no one can detect its presence.
+In this project, we hide a text file inside a BMP image using Least
+Significant Bit (LSB) manipulation. The same image can later be
+decoded to retrieve the original secret data.
+
+OBJECTIVE:
+• To implement a simple and efficient steganography tool in C.
+• To modify the least significant bits of an image pixel to hide data.
+• To retrieve (decode) the hidden data without visually changing the image.
+
+FEATURES:
+✔ Hide secret text inside a BMP image  
+✔ Retrieve the hidden text exactly as stored  
+✔ Validates file extensions and capacities  
+✔ Uses LSB substitution (simple & effective)  
+✔ Works completely offline  
+✔ Command-line based interface  
+
+------------------------------------------------------------
+PROJECT WORKFLOW:
+
+A. **Encoding Process**
+1. Read source BMP image  
+2. Copy BMP header (54 bytes)  
+3. Encode into image data:  
+   - Magic string **#***  
+   - File extension **.txt**  
+   - Secret file size (32-bit integer)  
+   - Secret file data (byte-by-byte)  
+4. Copy remaining image data to output  
+5. Generate the final stego image  
+
+B. **Decoding Process**
+1. Read the stego BMP image  
+2. Skip BMP header  
+3. Decode the following from image pixels:  
+   - Magic string  
+   - File extension  
+   - Secret file size  
+   - Secret file data  
+4. Store extracted data into **decoded.txt**  
+
+------------------------------------------------------------
+ADVANTAGES:
+• Very simple implementation  
+• High data integrity during retrieval  
+• Image quality remains visually unchanged  
+• Easy and reliable decoding  
+
+------------------------------------------------------------
+CONCLUSION:
+This project successfully demonstrates how LSB image steganography
+can embed text inside an image without any noticeable visual changes.
+It is a strong practical implementation of bitwise operations, file
+handling, and basic image processing concepts in C.
+------------------------------------------------------------
